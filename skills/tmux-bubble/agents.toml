@@ -1,0 +1,21 @@
+# tmux-bubble agent registry: pane targets and the Enter pattern for each agent.
+# bubble.sh reads this file (next to the script) to learn which tmux
+# session:window to paste into and how many Enters to send.
+#
+# This file is an EXAMPLE. Replace the entries with your own panes: `target` is
+# "<tmux session>:<window>" as `tmux list-windows -a` prints it.
+#
+# runtime values:
+#   "claude" -> 2-Enter (Claude Code: expand the folded paste, then submit)
+#   "codex"  -> 3-Enter (Codex: expand the fold, expand the paste, then submit)
+# Any other value falls back to 2-Enter with a warning.
+
+[agents.worker]
+target = "demo:worker"
+runtime = "claude"
+role = "does the task"
+
+[agents.reviewer]
+target = "demo:reviewer"
+runtime = "codex"
+role = "reviews the work"

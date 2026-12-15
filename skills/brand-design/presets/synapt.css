@@ -1,0 +1,140 @@
+/* synapt preset: a dark palette with IBM Plex typography.
+   It defines the same variable names as the neutral default theme, so it is a
+   drop-in replacement: copy this file over ../colors_and_type.css to use it.
+   qa-form keeps its own copy of the theme in qa-form/fallback.css; copy it
+   there as well if you want the form to look the same without brand-design
+   installed beside it.
+*/
+:root {
+  color-scheme: dark;
+  /* Surfaces: layered dark navy elevations */
+  --bg: #0a0e1a;
+  --bg-elev: #131826;
+  --surface: #1a2030;
+  --surface-subtle: #131826;
+  --border: #2a3142;
+  --border-strong: #3a4255;
+
+  /* Foreground */
+  --fg: #e8eaed;
+  --fg-muted: #a1a8b3;
+  --fg-subtle: #6b7280;
+
+  /* Palette: synapt brand accents */
+  --synapt-teal: #2dd4bf;
+  --synapt-teal-dim: #14b8a6;
+  --synapt-purple: #a78bfa;
+  --synapt-blue: #3b82f6;
+  --synapt-amber: #fbbf24;
+  --synapt-rose: #fb7185;
+
+  /* Semantic accent tokens: what skill templates should reference */
+  --accent-primary: var(--synapt-teal);
+  --accent-primary-tint: rgba(45, 212, 191, 0.10);
+  --accent-secondary: var(--synapt-purple);
+  --accent-secondary-tint: rgba(167, 139, 250, 0.10);
+  --accent-tertiary: var(--synapt-amber);
+  --accent-tertiary-tint: rgba(251, 191, 36, 0.10);
+  --accent-quaternary: var(--synapt-rose);
+  --accent-quaternary-tint: rgba(251, 113, 133, 0.10);
+
+  /* Button tokens: high-contrast teal-on-dark */
+  --button-bg: var(--accent-primary);
+  --button-fg: var(--bg);
+  --button-bg-hover: var(--synapt-teal-dim);
+  --button-fg-hover: var(--bg);
+
+  /* Typography: IBM Plex stack with system fallback */
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Weights */
+  --fw-book: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Type scale */
+  --fs-h2: 32px;
+  --fs-h4: 22px;
+  --fs-lead: 18px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-eyebrow: 11px;
+  --fs-caption: 11px;
+
+  /* Line-height */
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.4;
+  --lh-loose: 1.55;
+
+  /* Tracking */
+  --tracking-tight: -0.01em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Space scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 56px;
+  --space-9: 64px;
+  --space-11: 96px;
+
+  /* Radius */
+  --radius-xs: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 440ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Apply base style to body so templates render in dark mode by default */
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(45, 212, 191, 0.4);
+  text-underline-offset: 2px;
+}
+a:hover {
+  text-decoration-color: var(--accent-primary);
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--accent-primary);
+  background: var(--bg-elev);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+}
+
+strong {
+  color: var(--fg);
+  font-weight: var(--fw-semibold);
+}

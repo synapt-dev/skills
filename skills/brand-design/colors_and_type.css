@@ -1,0 +1,116 @@
+/* Neutral default theme.
+   A light palette on the system font stack. Sibling skills (qa-form, md-to-html)
+   read this file at render time and inline it into the page they generate, so
+   every page is one self-contained file.
+
+   To use a different look, replace this file with another theme that defines
+   the same variable names (presets/synapt.css is one). The names are the
+   contract; the values are yours.
+*/
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-elev: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f6f7f9;
+  --border: #d8dce3;
+  --border-strong: #b9c0cc;
+
+  /* Foreground */
+  --fg: #1a1d23;
+  --fg-muted: #4b5260;
+  --fg-subtle: #6b7280;
+
+  /* Palette */
+  --color-blue: #1d4ed8;
+  --color-blue-dim: #1e40af;
+  --color-violet: #6d28d9;
+  --color-amber: #b45309;
+  --color-rose: #be123c;
+
+  /* Semantic accent tokens: what skill templates reference */
+  --accent-primary: var(--color-blue);
+  --accent-primary-tint: rgba(29, 78, 216, 0.08);
+  --accent-secondary: var(--color-violet);
+  --accent-secondary-tint: rgba(109, 40, 217, 0.08);
+  --accent-tertiary: var(--color-amber);
+  --accent-tertiary-tint: rgba(180, 83, 9, 0.08);
+  --accent-quaternary: var(--color-rose);
+  --accent-quaternary-tint: rgba(190, 18, 60, 0.08);
+
+  /* Button tokens */
+  --button-bg: var(--accent-primary);
+  --button-fg: #ffffff;
+  --button-bg-hover: var(--color-blue-dim);
+  --button-fg-hover: #ffffff;
+
+  /* Typography: the system stack, nothing to install */
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Weights */
+  --fw-book: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Type scale */
+  --fs-h2: 32px;
+  --fs-h4: 22px;
+  --fs-lead: 18px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-eyebrow: 11px;
+  --fs-caption: 11px;
+
+  /* Line-height */
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.4;
+  --lh-loose: 1.55;
+
+  /* Tracking */
+  --tracking-tight: -0.01em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Space scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 56px;
+  --space-9: 64px;
+  --space-11: 96px;
+
+  /* Radius */
+  --radius-xs: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.08);
+  --shadow-md: 0 6px 16px rgba(16, 24, 40, 0.12);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 440ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  -webkit-font-smoothing: antialiased;
+}

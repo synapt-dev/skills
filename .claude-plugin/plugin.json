@@ -1,0 +1,9 @@
+{
+  "name": "synapt-skills",
+  "version": "0.1.0",
+  "description": "qa-form, md-to-html, brand-design, tmux-bubble, screen-record",
+  "license": "MIT",
+  "author": {
+    "name": "synapt"
+  }
+}

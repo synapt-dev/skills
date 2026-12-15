@@ -1,0 +1,13 @@
+{
+  "name": "synapt-skills",
+  "owner": { "name": "synapt" },
+  "description": "Five small agent skills: decision forms, markdown to a page, a shared theme, tmux messaging between agents, and macOS window capture.",
+  "plugins": [
+    {
+      "name": "synapt-skills",
+      "source": "./",
+      "description": "qa-form, md-to-html, brand-design, tmux-bubble, screen-record",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -26,6 +26,7 @@ python3 -m pip install markdown pygments
 ```bash
 python3 <skill-dir>/md2html.py notes.md                       # -> notes.html beside it
 python3 <skill-dir>/md2html.py notes.md -o out.html --title "Morning report"
+python3 <skill-dir>/md2html.py notes.md --allow-html          # only for markdown you wrote or trust
 cat notes.md | python3 <skill-dir>/md2html.py - -o out.html
 ```
 
@@ -35,6 +36,7 @@ Then open the page for the person: `open out.html` on macOS, `xdg-open out.html`
 
 - One self-contained file: no CDN, no external font or script; it opens offline in any browser.
 - The theme is inlined from the sibling `brand-design/colors_and_type.css` at render time (a neutral light theme by default; swap that file to change the look). With no `brand-design` beside it, the same neutral values are built in. `--light` gives a plain white page without the theme, for print or email.
+- Raw HTML in the markdown is shown as text, not run, unless you pass `--allow-html`. Markdown links and images with a `javascript:`, `vbscript:` or `data:` target become `#` in both modes (`data:image/` stays on images). With `--allow-html`, raw HTML, its links included, is passed as written. Attribute lists such as `{: onclick=...}` are off unless `--allow-html`.
 - Tables, fenced code with highlighting, footnotes, smart punctuation, heading anchors. (Task-list items such as `- [x]` print as plain text; they do not become checkboxes.)
 - Exit 0 on success. Exit 2 on empty input, on purpose: an empty page reads as "nothing to report", which is a claim, and a claim gets stated in words rather than rendered as a blank. Exit 3 if the `markdown` package is missing.
 - Prints the output path and byte count, so the caller can assert the file exists before showing it.

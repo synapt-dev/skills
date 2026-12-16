@@ -26,7 +26,7 @@ They work beside your `CLAUDE.md` or `AGENTS.md`, not instead of them. Keep your
 
 Each skill is a folder with a `SKILL.md`. The folder name must match the skill's `name` field.
 
-**Claude Code, from a local copy of this repo.** We ran the last two lines below, word for word, against a copy of this folder in a clean home directory; the `git clone` line itself we did not run before the repo was public:
+**Claude Code, from a local copy of this repo.** We ran the `git clone` line against the public repo, and the other two lines, word for word, against a copy of this folder in a clean home directory:
 
 ```bash
 git clone https://github.com/synapt-dev/skills.git
@@ -34,7 +34,9 @@ claude plugin marketplace add ./skills
 claude plugin install synapt-skills@synapt-skills
 ```
 
-Installing from GitHub directly, `claude plugin marketplace add synapt-dev/skills`, is the same command with a repo name instead of a folder; we have not run that form.
+Installing from GitHub directly, `claude plugin marketplace add synapt-dev/skills`, is the same command with a repo name instead of a folder; we ran that form too, and it installed the five skills.
+
+**Any agent that the `skills` tool supports.** We ran `npx skills@1.11.0 add synapt-dev/skills --skill qa-form` in a clean project; it wrote the skill's five files, byte-equal to this repo, and a lock file naming the commit.
 
 **Other tools.** We have not run these; the folders come from each tool's own documentation, and one of them (Cursor) disagrees with Codex's docs about a folder name, so check your tool's page:
 
@@ -46,9 +48,9 @@ Installing from GitHub directly, `claude plugin marketplace add synapt-dev/skill
 
 Each skill was run from a clean home directory on one Mac (macOS, Python 3.13, bash 5.3, tmux 3.7b).
 
-- **Run:** `qa-form`, `md-to-html` and `brand-design` generate their pages with and without each other beside them; `tmux-bubble` against a private tmux server with a stand-in for an agent's input box (it nudged when it should, stayed quiet when it should, and warned after three failed nudges); `screen-record`'s window listing, its allowlist refusal and `pace.py`; the Claude Code install above.
-- **Not run:** a real Claude Code or Codex pane for `tmux-bubble`; any screen capture with `screen-record` (the capture path itself is untested here); Linux or Windows; the Codex, Copilot and Cursor installs; adding the marketplace from GitHub.
-- **Known limits:** `md-to-html` does not render task lists (`- [x]` shows as plain text). After three failed nudges `tmux-bubble` prints a warning and still exits 0, so read its output, not just the exit code.
+- **Run:** `qa-form`, `md-to-html` and `brand-design` generate their pages with and without each other beside them; `tmux-bubble` against a private tmux server with a stand-in for an agent's input box (it nudged when it should, stayed quiet when it should, and warned after three failed nudges); `screen-record`'s window listing, its allowlist refusal and `pace.py`; the Claude Code installs above (from a local clone and from GitHub) and the `npx skills` install.
+- **Not run:** a real Claude Code or Codex pane for `tmux-bubble`; any screen capture with `screen-record` (the capture path itself is untested here); Linux or Windows; the Codex, Copilot and Cursor installs.
+- **Known limits:** `md-to-html` shows raw HTML in your markdown as text unless you pass `--allow-html`, and replaces `javascript:`, `vbscript:` and `data:` targets of markdown links and images with `#` either way (`data:image/` stays on images). With `--allow-html`, raw HTML and the links inside it pass as written. It does not render task lists (`- [x]` shows as plain text). After three failed nudges `tmux-bubble` prints a warning and still exits 0, so read its output, not just the exit code.
 
 ## License
 

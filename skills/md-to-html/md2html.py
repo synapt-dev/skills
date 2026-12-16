@@ -6,8 +6,13 @@ page with real headings, tables, and code blocks is the right one. This script
 is the mechanism, so the choice is not left to remembering.
 
 Usage:
-    md2html.py INPUT.md [-o OUTPUT.html] [--title "..."] [--light]
+    md2html.py INPUT.md [-o OUTPUT.html] [--title "..."] [--light] [--allow-html]
     cat notes.md | md2html.py - -o out.html
+
+- Raw HTML in the markdown is shown as text by default; --allow-html passes it through.
+  Markdown links and images whose target is javascript:, vbscript: or data: (except data:image/
+  on an image) are replaced with "#" in both modes. Under --allow-html, raw HTML, its links
+  included, is passed as written, so treat that output as untrusted when the input is.
 
 - Output defaults to INPUT with the extension swapped to .html.
 - Theme tokens are inlined from the sibling skill brand-design/colors_and_type.css
@@ -22,12 +27,15 @@ from __future__ import annotations
 import argparse
 import html
 import os
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
 
 try:
     import markdown  # python-markdown
+    from markdown.extensions import Extension
+    from markdown.treeprocessors import Treeprocessor
 except ImportError:  # pragma: no cover
     sys.stderr.write("md2html: the 'markdown' package is missing: pip install markdown\n")
     sys.exit(3)
@@ -80,14 +88,52 @@ a { color: #0f766e; }
 """
 
 
-def convert(text: str, title: str | None, light: bool) -> str:
+_BLOCKED_SCHEMES = ("javascript:", "vbscript:", "data:")
+
+
+def _scheme_text(value: str) -> str:
+    """The target as a browser reads its scheme: entities decoded, controls, spaces and zero-width marks dropped."""
+    cleaned = re.sub(r"[\x00-\x20  -‏  ﻿]+", "", html.unescape(value))
+    return cleaned.lower()
+
+
+class _NeutralizeLinks(Treeprocessor):
+    """Replace javascript:, vbscript: and data: link targets with '#'. data:image/ stays allowed on <img> only."""
+
+    def run(self, root):
+        for el in root.iter():
+            for attr in ("href", "src"):
+                value = el.get(attr)
+                if value is None:
+                    continue
+                s = _scheme_text(value)
+                if el.tag == "img" and attr == "src" and s.startswith("data:image/"):
+                    continue
+                if s.startswith(_BLOCKED_SCHEMES):
+                    el.set(attr, "#")
+        return None
+
+
+class _LinkSafety(Extension):
+    def extendMarkdown(self, md):
+        md.treeprocessors.register(_NeutralizeLinks(md), "neutralize_links", 5)
+
+
+def convert(text: str, title: str | None, light: bool, allow_html: bool = False) -> str:
     tokens = TOKENS.read_text(encoding="utf-8") if TOKENS.exists() else ""
     dark_theme = "color-scheme: dark" in tokens and not light
+    # Default is safe: "extra" minus attr_list, because {: onclick="..."} would let the markdown add event handlers.
+    base = ["extra"] if allow_html else [
+        "tables", "fenced_code", "footnotes", "def_list", "abbr", "md_in_html"]
     md = markdown.Markdown(
-        extensions=["extra", "toc", "sane_lists", "smarty", "codehilite"],
+        extensions=base + ["toc", "sane_lists", "smarty", "codehilite", _LinkSafety()],
         extension_configs={"codehilite": {"guess_lang": False, "noclasses": True, "pygments_style": "monokai" if dark_theme else "default"}},
         output_format="html5",
     )
+    if not allow_html:
+        # Raw HTML in the markdown is shown as text, never passed through.
+        md.preprocessors.deregister("html_block")
+        md.inlinePatterns.deregister("html")
     body = md.convert(text)
     if not title:
         # first H1, else first line of text
@@ -113,6 +159,8 @@ def main() -> int:
     ap.add_argument("-o", "--output", help="output .html path (default: input with .html)")
     ap.add_argument("--title", help="page title (default: first H1)")
     ap.add_argument("--light", action="store_true", help="plain white page without the theme, for print or email")
+    ap.add_argument("--allow-html", action="store_true",
+                    help="pass raw HTML in the markdown through to the page (default: shown as text). Use only for input you wrote or trust")
     a = ap.parse_args()
 
     if a.input == "-":
@@ -128,7 +176,7 @@ def main() -> int:
     if not text.strip():
         sys.stderr.write("md2html: input is empty; nothing rendered\n")
         return 2
-    page = convert(text, a.title, a.light)
+    page = convert(text, a.title, a.light, allow_html=a.allow_html)
     out.parent.mkdir(parents=True, exist_ok=True)
     # Atomic: render beside the output, then replace. An in-place write can be read half
     # finished by a viewer that auto-reloads the file; os.replace is one rename.
